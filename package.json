@@ -1,0 +1,35 @@
+{
+  "name": "gt-track",
+  "version": "0.1.0",
+  "description": "First slice of a GT06 vehicle-tracking platform: TCP ingest, simulator, trips, geofences, Arabic dashboard",
+  "scripts": {
+    "test": "tsx src/tests/protocol.test.ts",
+    "start": "tsx src/main.ts",
+    "demo": "tsx src/main.ts --with-simulator",
+    "sim": "tsx src/sim/simulator.ts",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx src/sim/seed.ts"
+  },
+  "keywords": [
+    "gt06",
+    "gps",
+    "tracking",
+    "fleet",
+    "telematics",
+    "arabic"
+  ],
+  "author": "Karim Abdullah",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "type": "commonjs",
+  "private": false
+}

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: gt-track
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run demo
+    envVars:
+      - key: SEED_ON_START
+        value: "1"
+      - key: SIM_INTERVAL_MS
+        value: "5000"

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>منصة تتبع المركبات — النسخة الأولى</title>
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">📍</span>
+        <div>
+          <h1>منصة تتبع المركبات</h1>
+          <p class="subtitle">نسخة أولى: استقبال GT06 و Teltonika + لوحة تحكم عربية</p>
+        </div>
+      </div>
+      <div class="status">
+        <span id="company-name" class="chip">الشركة التجريبية</span>
+        <span id="connection" class="chip chip-offline">جارٍ الاتصال…</span>
+        <span id="ingest-info" class="chip chip-muted">منفذ الأجهزة: 5023</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="vehicles">المركبات</button>
+          <button class="tab" data-tab="geofences">السياجات</button>
+          <button class="tab" data-tab="trips">الرحلات</button>
+          <button class="tab" data-tab="report">التقرير</button>
+        </nav>
+
+        <section id="panel-vehicles" class="panel active">
+          <div class="panel-head">
+            <h2>المركبات الآن</h2>
+            <span id="vehicles-count" class="count">0</span>
+          </div>
+          <ul id="vehicle-list" class="vehicle-list"></ul>
+          <p class="hint">اضغط على مركبة لعرض مسارها اليوم على الخريطة.</p>
+        </section>
+
+        <section id="panel-geofences" class="panel">
+          <div class="panel-head">
+            <h2>السياجات الجغرافية</h2>
+            <button id="draw-geofence" class="button">رسم سياج</button>
+          </div>
+          <div id="draw-controls" class="draw-controls hidden">
+            <input id="geofence-name" type="text" placeholder="اسم السياج (مثلًا: مستودع ميت غمر)" />
+            <div class="row">
+              <button id="save-geofence" class="button primary">حفظ</button>
+              <button id="cancel-geofence" class="button">إلغاء</button>
+            </div>
+            <p class="hint">اضغط على الخريطة لإضافة نقاط، ثم اضغط «حفظ».</p>
+          </div>
+          <ul id="geofence-list" class="geofence-list"></ul>
+          <h3>آخر أحداث الدخول والخروج</h3>
+          <ul id="event-list" class="event-list"></ul>
+        </section>
+
+        <section id="panel-trips" class="panel">
+          <div class="panel-head">
+            <h2>الرحلات</h2>
+            <button id="refresh-trips" class="button">تحديث</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>المركبة</th>
+                  <th>من — إلى</th>
+                  <th>المسافة</th>
+                  <th>مدة الحركة</th>
+                  <th>متوسط / أقصى</th>
+                </tr>
+              </thead>
+              <tbody id="trip-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="panel-report" class="panel">
+          <div class="panel-head">
+            <h2>التقرير اليومي</h2>
+            <button id="print-report" class="button">طباعة</button>
+          </div>
+          <div class="report-head">
+            <p id="report-total" class="report-company"></p>
+            <p id="report-stamp" class="hint"></p>
+          </div>
+          <div class="row">
+            <input id="report-date" type="date" />
+            <a id="export-csv" class="button primary" href="#">تصدير CSV</a>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>المركبة</th>
+                  <th>كم</th>
+                  <th>رحلات</th>
+                  <th>حركة</th>
+                  <th>أقصى سرعة</th>
+                </tr>
+              </thead>
+              <tbody id="report-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </aside>
+
+      <section class="map-wrap">
+        <div id="map"></div>
+        <div id="map-badge" class="map-badge">في انتظار أول إشارة من الأجهزة…</div>
+      </section>
+    </main>
+
+    <script src="/vendor/leaflet/leaflet.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
