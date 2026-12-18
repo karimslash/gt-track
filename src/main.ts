@@ -3,7 +3,7 @@
  * ومعها المحاكي إن طُلب (npm run demo).
  */
 import { config } from './config';
-import { initDb, listCompanies } from './db';
+import { getDb, initDb, listCompanies } from './db';
 import { startIngestServer } from './ingest/server';
 import { startHttpServer } from './http/server';
 import { closeStaleTrips } from './domain/trips';
@@ -12,6 +12,15 @@ import { log } from './log';
 
 initDb();
 closeStaleTrips();
+
+// ملء يوم تجريبي تلقائيًا عند أول تشغيل (أو بعد إعادة نشر على استضافة قرصها مؤقت).
+// يمكن إيقافه بمتغير البيئة SEED_ON_START=0.
+const positionCount = (getDb().prepare('SELECT COUNT(*) AS count FROM positions').get() as { count: number }).count;
+if (positionCount === 0 && process.env.SEED_ON_START !== '0') {
+  const { seedDay } = require('./sim/seed') as typeof import('./sim/seed');
+  log('db', 'قاعدة البيانات فارغة: توليد يوم تجريبي قبل التشغيل');
+  seedDay();
+}
 
 const companies = listCompanies();
 log('db', `قاعدة البيانات جاهزة: ${config.dbPath}`);
